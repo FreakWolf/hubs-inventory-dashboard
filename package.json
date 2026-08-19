@@ -1,0 +1,40 @@
+{
+  "name": "inventory-dashboard",
+  "version": "1.0.0",
+  "description": "Desktop app to query large inventory CSV files with ISBN filtering",
+  "main": "main.js",
+  "scripts": {
+    "start": "set NODE_OPTIONS=--max-old-space-size=8192 && electron .",
+    "react:dev": "cd renderer && npm start",
+    "react:build": "cd renderer && npm run build",
+    "build": "npm run react:build && electron-builder",
+    "pack": "npm run react:build && electron-builder --dir",
+    "install:all": "npm install && cd renderer && npm install"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.inventory.dashboard",
+    "productName": "Hubs Inventory Adjustment Dashboard",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/build/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "dir",
+      "sign": false,
+      "signingHashAlgorithms": null
+    },
+    "forceCodeSigning": false
+  }
+}

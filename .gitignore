@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist2/
+dist3/
+dist4/
 renderer/build/
 renderer/node_modules/
 *.log
